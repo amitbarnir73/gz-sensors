@@ -194,8 +194,8 @@ namespace gz
           // Use extrinsic XY convention (as it is easier to reason about)
           using Quaterniond = gz::math::Quaterniond;
           this->transform.Rot() =
-            Quaterniond::EulerToQuaternion(_rotationAngle.Radian(), 0., 0.) *
-            Quaterniond::EulerToQuaternion(0., _tiltAngle.Radian(), 0.);
+            Quaterniond::EulerToQuaternion(0., _tiltAngle.Radian(), 0.) *
+            Quaterniond::EulerToQuaternion(_rotationAngle.Radian(), 0., 0.) ;
           this->axis = this->transform.Rot() * gz::math::Vector3d::UnitX;
           const gz::math::Angle azimuthAngle =
               std::atan2(this->axis.Y(), this->axis.X());
